@@ -24,15 +24,27 @@ static int	do_compile_phase(t_sim *sim, t_coder *coder)
 	pthread_mutex_unlock(&coder->state_mutex);
 	return (1);
 }
+static void	interruptible_sleep(t_sim *sim, int ms)
+{
+	int	slept;
 
+	slept = 0;
+	while (slept < ms && !sim_should_stop(sim))
+	{
+		usleep(1000);
+		slept++;
+	}
+}
 static void	debug_and_refactor(t_sim *sim, t_coder *coder)
 {
 	set_coder_state(coder, 2); // 2 == debugging
 	log_state(sim, coder->id, "is debugging");
-	usleep(sim->data[3] * 1000);
+	interruptible_sleep(sim, sim->data[3]);
+	if (sim_should_stop(sim))
+		return ;
 	set_coder_state(coder, 3); // 3 == refactoring
 	log_state(sim, coder->id, "is refactoring");
-	usleep(sim->data[4] * 1000);
+	interruptible_sleep(sim, sim->data[4]);
 }
 
 void	*coder_routine(void *arg)
