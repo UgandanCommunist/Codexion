@@ -46,6 +46,8 @@ void	*coder_routine(void *arg)
 	{
 		if (!do_compile_phase(sim, coder))
 			break ;
+		if (sim_should_stop(sim))
+			break ;
 		if (all_coders_done(sim))
 		{
 			set_stop_flag(sim, sim->data[0]);

@@ -20,6 +20,12 @@ void	acquire_dongles(t_sim *sim, t_coder *coder)
 	t_dongle *high;
 
 	order_dongles(coder, &low, &high);
+	if (low == high)
+	{
+		while (!sim_should_stop(sim))
+			usleep(1000);
+		return ;
+	}
 	request(sim, low, coder);
 	if (sim_should_stop(sim))
 		return ;

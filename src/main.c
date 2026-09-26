@@ -34,7 +34,7 @@ int	main(int ac, char **av)
 
 	collector = NULL;
 	if (ac != 9)
-		ft_error(&collector, "Missing arg(s).");
+		ft_error(&collector, "Invalid arg count.");
 	data = prep(av, &collector);
 	sim = init_sim(data, &collector);
 	init_coders(sim, sim->data[0]);
