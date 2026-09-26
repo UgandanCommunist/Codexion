@@ -47,6 +47,6 @@ void	set_stop_flag(t_sim *sim, int num_dongles)
 void	log_state(t_sim *sim, int coder_id, const char *msg)
 {
 	pthread_mutex_lock(&sim->log_mutex);
-	printf("%d coder_%d %s\n", now_elapsed_ms(sim), coder_id, msg);
+	printf("%d %d %s\n", now_elapsed_ms(sim), coder_id, msg);
 	pthread_mutex_unlock(&sim->log_mutex);
 }

@@ -33,6 +33,7 @@ void	init_dongles(t_sim *sim, int n)
 		sim->dongles[i].available_at = 0;
 		sim->dongles[i].granted_to = 0;
 		sim->dongles[i].wait_queue.size = 0;
+		sim->dongles[i].dongle_cd = sim->data[6];
 		sim->dongles[i].wait_queue.scheduler = sim->data[7];
 		sim->dongles[i].wait_queue.time_to_burnout = sim->data[1];
 		pthread_mutex_init(&sim->dongles[i].lock, NULL);
