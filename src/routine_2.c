@@ -12,6 +12,16 @@ static int	coder_has_burned_out(t_sim *sim, t_coder *coder)
 	return (burned);
 }
 
+int	coder_reached_quota(t_sim *sim, t_coder *coder)
+{
+	int	done;
+
+	pthread_mutex_lock(&coder->state_mutex);
+	done = coder->compiles_done;
+	pthread_mutex_unlock(&coder->state_mutex);
+	return (done >= sim->data[5]);
+}
+
 static int	check_all_coders(t_sim *sim)
 {
 	int	i;

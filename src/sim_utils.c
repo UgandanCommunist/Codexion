@@ -16,6 +16,7 @@ t_sim	*init_sim(int *data, t_list **collector)
 	sim->stop_flag = 0;
 	pthread_mutex_init(&sim->log_mutex, NULL);
 	pthread_mutex_init(&sim->stop_mutex, NULL);
+	pthread_cond_init(&sim->stop_cond, NULL);
 	init_dongles(sim, n);
 	init_coders(sim, n);
 	return (sim);
@@ -98,5 +99,6 @@ void	cleanup_sim(t_sim *sim)
 		i++;
 	}
 	pthread_mutex_destroy(&sim->log_mutex);
+	pthread_cond_destroy(&sim->stop_cond);
 	pthread_mutex_destroy(&sim->stop_mutex);
 }

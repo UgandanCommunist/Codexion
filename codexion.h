@@ -65,6 +65,7 @@ typedef struct	s_sim
 	pthread_mutex_t	log_mutex;
 	int	stop_flag;
 	pthread_mutex_t stop_mutex;
+	pthread_cond_t	stop_cond;
 }	t_sim;
 
 /* ^^^ Dongle, Coder and Sim stuct definitons ^^^ */
@@ -100,6 +101,7 @@ struct timespec	ms_to_timespec(long ep_ms); // done
 int	sim_should_stop(t_sim *sim); // done
 void	set_stop_flag(t_sim *sim, int num_dongles); // done
 void	log_state(t_sim *sim, int coder_id, const char *msg); // done
+void	interruptible_sleep(t_sim *sim, int ms);
 
 /* ^^^ Timer helpers ^^^ */
 
@@ -109,6 +111,7 @@ void	acquire_dongles(t_sim *sim, t_coder *coder); // done
 void	release_dongles(t_sim *sim, t_coder *coder); // done
 void	*coder_routine(void *arg); // done
 int	all_coders_done(t_sim *sim); // done
+int	coder_reached_quota(t_sim *sim, t_coder *coder); // done
 void	*monitor_routine(void *arg); // done
 
 /* ^^^ Thread management ^^^ */

@@ -17,23 +17,24 @@ static int	do_compile_phase(t_sim *sim, t_coder *coder)
 	coder->last_compile_start = now_elapsed_ms(sim);
 	pthread_mutex_unlock(&coder->state_mutex);
 	log_state(sim, coder->id, "is compiling");
-	usleep(sim->data[2] * 1000);
+	interruptible_sleep(sim, sim->data[2]);
 	release_dongles(sim, coder);
 	pthread_mutex_lock(&coder->state_mutex);
 	coder->compiles_done++;
 	pthread_mutex_unlock(&coder->state_mutex);
 	return (1);
 }
-static void	interruptible_sleep(t_sim *sim, int ms)
+void	interruptible_sleep(t_sim *sim, int ms)
 {
-	int	slept;
+	int	target;
+	struct timespec	ts;
 
-	slept = 0;
-	while (slept < ms && !sim_should_stop(sim))
-	{
-		usleep(1000);
-		slept++;
-	}
+	target = now_elapsed_ms(sim) + ms;
+	ts = ms_to_timespec(sim->sim_start_time + target);
+	pthread_mutex_lock(&sim->stop_mutex);
+	while(!sim->stop_flag && now_elapsed_ms(sim) < target)
+		pthread_cond_timedwait(&sim->stop_cond, &sim->stop_mutex, &ts);
+	pthread_mutex_unlock(&sim->stop_mutex);
 }
 static void	debug_and_refactor(t_sim *sim, t_coder *coder)
 {
@@ -66,6 +67,8 @@ void	*coder_routine(void *arg)
 			break ;
 		}
 		debug_and_refactor(sim, coder);
+		if (coder_reached_quota(sim, coder))
+			break ;
 	}
 	return (NULL);
 }

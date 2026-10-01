@@ -19,11 +19,13 @@ void	acquire_dongles(t_sim *sim, t_coder *coder)
 	t_dongle *low;
 	t_dongle *high;
 
+	if (coder->id % 2 == 0)
+		interruptible_sleep(sim, 5);
 	order_dongles(coder, &low, &high);
 	if (low == high)
 	{
 		while (!sim_should_stop(sim))
-			usleep(1000);
+			interruptible_sleep(sim, 1000);
 		return ;
 	}
 	request(sim, low, coder);

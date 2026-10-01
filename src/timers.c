@@ -34,6 +34,7 @@ void	set_stop_flag(t_sim *sim, int num_dongles)
 	i = 0;
 	pthread_mutex_lock(&sim->stop_mutex);
 	sim->stop_flag = 1;
+	pthread_cond_broadcast(&sim->stop_cond);
 	pthread_mutex_unlock(&sim->stop_mutex);
 	while (i < num_dongles)
 	{
