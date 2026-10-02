@@ -57,6 +57,8 @@ void	*coder_routine(void *arg)
 	sim = coder->sim;
 	while (!sim_should_stop(sim))
 	{
+		if (coder_reached_quota(sim, coder))
+			break ;
 		if (!do_compile_phase(sim, coder))
 			break ;
 		if (sim_should_stop(sim))
@@ -67,8 +69,6 @@ void	*coder_routine(void *arg)
 			break ;
 		}
 		debug_and_refactor(sim, coder);
-		if (coder_reached_quota(sim, coder))
-			break ;
 	}
 	return (NULL);
 }

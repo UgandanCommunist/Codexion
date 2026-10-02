@@ -55,7 +55,9 @@ static int	check_zero(char **av)
 	i = 1;
 	while (i < 8)
 	{
-		if (ft_atoi(av[i]) == -1 || ft_atoi(av[i]) == 0)
+		if (ft_atoi(av[i]) == -1)
+			return (0);
+		if (ft_atoi(av[i]) == 0 && (i == 1 || i == 2))
 			return (0);
 		i++;
 	}
