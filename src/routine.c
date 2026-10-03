@@ -58,16 +58,15 @@ void	*coder_routine(void *arg)
 	while (!sim_should_stop(sim))
 	{
 		if (coder_reached_quota(sim, coder))
-			break ;
-		if (!do_compile_phase(sim, coder))
-			break ;
-		if (sim_should_stop(sim))
-			break ;
-		if (all_coders_done(sim))
 		{
-			set_stop_flag(sim, sim->data[0]);
+			maybe_finish_sim(sim);
 			break ;
 		}
+		if (!do_compile_phase(sim, coder))
+			break ;
+		maybe_finish_sim(sim);
+		if (sim_should_stop(sim))
+			break ;
 		debug_and_refactor(sim, coder);
 	}
 	return (NULL);

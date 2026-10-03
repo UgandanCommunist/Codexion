@@ -112,6 +112,7 @@ void	release_dongles(t_sim *sim, t_coder *coder); // done
 void	*coder_routine(void *arg); // done
 int	all_coders_done(t_sim *sim); // done
 int	coder_reached_quota(t_sim *sim, t_coder *coder); // done
+void	maybe_finish_sim(t_sim *sim);
 void	*monitor_routine(void *arg); // done
 
 /* ^^^ Thread management ^^^ */

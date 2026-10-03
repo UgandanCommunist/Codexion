@@ -39,6 +39,12 @@ static int	check_all_coders(t_sim *sim)
 	return (0);
 }
 
+void	maybe_finish_sim(t_sim *sim)
+{
+	if (all_coders_done(sim))
+		set_stop_flag(sim, sim->data[0]);
+}
+
 void	*monitor_routine(void *arg)
 {
 	t_sim	*sim;
